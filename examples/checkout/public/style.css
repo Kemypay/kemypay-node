@@ -1,19 +1,28 @@
 * { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f6f8; color: #1d1d1f; }
-.card { max-width: 480px; margin: 48px auto; padding: 32px; background: #fff; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,.06); }
-.badge { display: inline-block; margin: 0 0 8px; padding: 2px 10px; border-radius: 99px; background: #fff4d6; color: #8a6100; font-size: 13px; }
-h1 { margin: 0; font-size: 24px; }
-.amount { margin: 4px 0 24px; font-size: 28px; font-weight: 600; }
-fieldset { border: 0; padding: 0; margin: 0 0 16px; display: grid; gap: 12px; }
-label { display: grid; gap: 4px; font-size: 14px; color: #555; margin-bottom: 12px; }
-select, input { font: inherit; padding: 10px 12px; border: 1px solid #d0d4da; border-radius: 10px; background: #fff; }
-button { font: inherit; width: 100%; padding: 12px; border: 0; border-radius: 10px; background: #1d4ed8; color: #fff; font-weight: 600; cursor: pointer; }
-button:disabled { opacity: .5; cursor: default; }
-.tabs { display: flex; gap: 8px; margin: 24px 0 16px; }
-.tabs button { background: #eef1f5; color: #1d1d1f; }
-.tabs button[aria-selected="true"] { background: #1d1d1f; color: #fff; }
-.hint { font-size: 13px; color: #6b7280; }
+:root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --accent: #4f46e5; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: linear-gradient(180deg, #f8fafc, #eef2f7); color: var(--ink); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+.card { max-width: 460px; margin: 56px auto; padding: 32px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 12px 32px rgba(15,23,42,.08); }
+.badge { display: inline-block; margin: 0 0 12px; padding: 3px 10px; border-radius: 99px; background: #fef3c7; color: #92400e; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+h1 { margin: 0; font-size: 18px; font-weight: 600; color: var(--muted); }
+.amount { margin: 2px 0 24px; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
+fieldset { border: 0; padding: 0; margin: 0 0 8px; display: grid; gap: 4px; }
+label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 14px; }
+select, input { font: inherit; font-size: 15px; color: var(--ink); padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; }
+select:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+button { font: inherit; width: 100%; padding: 13px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(79,70,229,.3); }
+button:hover { filter: brightness(1.05); }
+button:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.tabs { display: flex; gap: 6px; margin: 24px 0 18px; padding: 4px; background: #f1f5f9; border-radius: 14px; }
+.tabs button { flex: 1; background: transparent; color: var(--muted); box-shadow: none; padding: 10px; }
+.tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(15,23,42,.12); }
+.hint { font-size: 13px; color: var(--muted); }
+.hint a { color: var(--accent); font-weight: 500; }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
-#crypto-payment { text-align: center; margin-top: 16px; }
-#status { min-height: 24px; margin-top: 16px; }
-#status.pending { color: #8a6100; } #status.ok { color: #047857; } #status.error { color: #b91c1c; }
+#crypto-payment { text-align: center; margin-top: 20px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: #f8fafc; }
+#crypto-qr { padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+#crypto-address { margin: 8px 0; padding: 10px 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+.total { font-weight: 600; }
+#status { min-height: 24px; margin: 16px 0 0; font-size: 14px; }
+#status.pending { color: #92400e; } #status.ok { color: #047857; } #status.error { color: #b91c1c; }
+@media (max-width: 520px) { .card { margin: 0; min-height: 100vh; border: 0; border-radius: 0; padding: 24px 20px; } }

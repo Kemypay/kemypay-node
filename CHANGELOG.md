@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Docs: README reorganised (what you can collect, short quick start, the checkout example with screenshots, going live, links) with real screenshots of the example on desktop and mobile (`docs/screenshots/example-checkout-*.png`).
+- Example: cleaner checkout page style (`examples/checkout/public/style.css`), no change in behaviour.
+
 ## 0.1.0 (unreleased)
 
 First version of the official KemyPay server SDK for Node.js and TypeScript.

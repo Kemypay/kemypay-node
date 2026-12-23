@@ -1,18 +1,23 @@
 # @kemypay/node
 
-**The official KemyPay server SDK for Node.js and TypeScript. Get paid in crypto by customers anywhere in the world,
-and by mobile money where that is how they pay, from a few lines of server code.**
+**Get paid in crypto by customers anywhere in the world, and by mobile money where that is how they pay, from a few
+lines of server code.** The official KemyPay server SDK for Node.js and TypeScript.
+
+[![npm](https://img.shields.io/npm/v/@kemypay/node.svg)](https://www.npmjs.com/package/@kemypay/node)
+[![license](https://img.shields.io/npm/l/@kemypay/node.svg)](LICENSE)
+
+## What you can collect
 
 [KemyPay](https://kemypay.com) is a payment gateway. Your server creates a payment, your customer pays it:
 
 - **Crypto, worldwide**: stablecoins (USDT, USDC) and major coins on the networks your customers already use (Tron,
-  Ethereum, Base, Solana, Polygon, BNB Chain, Arbitrum, Optimism, TON…). Exact amount, deposit address, hosted page,
-  signed webhooks.
-- **Mobile money**, in the countries where people pay from their phone: the customer approves with their PIN, you get
-  a webhook.
+  Ethereum, Base, Solana, Polygon, BNB Chain, Arbitrum, Optimism, TON…). Exact amount, deposit address, QR code,
+  hosted page, signed webhooks.
+- **Mobile money**, in the [countries](https://docs.kemypay.com/supported-countries/mobile-money) where people pay
+  from their phone: the customer approves with their PIN, you get a webhook.
 
-You price in your own currency (USD, EUR or a local one), you choose the methods in your code (both by default), and
-your secret key never leaves your server.
+You price in your own currency (USD, EUR or a local one), you choose the methods in your code (both by default), your
+customers pay in their language (38 languages on the hosted page), and your secret key never leaves your server.
 
 - **Zero dependencies.** Native `fetch`, Node.js 18+.
 - **Typed.** Full TypeScript definitions for every request, response, error and webhook event. ESM and CommonJS.
@@ -20,45 +25,22 @@ your secret key never leaves your server.
   or errors, publishable keys are refused.
 - **Webhooks verified in one line**: HMAC-SHA256, constant-time comparison, 5-minute replay window.
 
-```ts
-import KemyPay from '@kemypay/node';
-
-const kemypay = new KemyPay(process.env.KEMYPAY_SECRET_KEY!);
-
-const session = await kemypay.paymentSessions.create({
-  amount: '49.00',          // a string, from your database
-  currency: 'USD',
-  reference: 'order-1042',  // makes the call idempotent
-  return_url: 'https://shop.example.com/orders/1042/thanks',
-});
-
-// Redirect to the hosted page (crypto + mobile money, 38 languages)…
-redirect(session.url);
-// …or send session.client_secret to your page and let kemypay.js take it from there.
-```
-
-> **See it running first:** the [checkout example](examples/checkout) (server with @kemypay/node, page with kemypay.js,
-> verified webhooks) runs on your machine in 5 minutes.
->
-> **Full documentation:** [docs.kemypay.com](https://docs.kemypay.com) · **Browser library:**
-> [kemypay.js](https://github.com/Kemypay/kemypay-js)
-
 ---
 
 ## Contents
 
 - [Install](#install)
 - [Quick start](#quick-start)
-- [Payment sessions](#payment-sessions)
-- [Crypto payments](#crypto-payments)
-- [Mobile money](#mobile-money)
+- [The checkout example, with screenshots](#the-checkout-example)
+- [Step by step in your own app](#step-by-step-in-your-own-app)
+- [Payment sessions](#payment-sessions) · [Crypto payments](#crypto-payments) · [Mobile money](#mobile-money)
 - [Webhooks](#webhooks)
 - [Errors](#errors)
 - [Retries, timeouts and options](#retries-timeouts-and-options)
 - [Test mode](#test-mode)
-- [Security](#security)
-- [TypeScript](#typescript)
-- [Support](#support)
+- [Going live](#going-live)
+- [Security](#security) · [TypeScript](#typescript)
+- [Links and support](#links-and-support)
 
 ---
 
@@ -78,10 +60,78 @@ Requires Node.js 18 or later (or any runtime with `fetch` and `node:crypto`). Se
 
 ## Quick start
 
-Three steps: create a session on your server, let the customer pay, fulfil the order from the webhook.
+```ts
+import KemyPay from '@kemypay/node';
+
+const kemypay = new KemyPay(process.env.KEMYPAY_SECRET_KEY!);   // sk_test_… while you build
+
+const session = await kemypay.paymentSessions.create({
+  amount: '49.00',          // a string, from YOUR database, never from the browser
+  currency: 'USD',          // or 'EUR', or a local currency
+  reference: 'order-1042',  // your order id: makes the call idempotent, never charged twice
+  return_url: 'https://shop.example.com/orders/1042/thanks',
+});
+
+redirect(session.url);      // hosted page: crypto + mobile money, 38 languages
+```
+
+That is all it takes to get paid. Then fulfil the order from the [webhook](#webhooks), not from the redirect. Prefer
+your own payment page? Send `session.client_secret` to the browser and let
+[kemypay.js](https://github.com/Kemypay/kemypay-js) take it from there.
 
 <p align="center"><img src="docs/screenshots/hosted-page-choice.png" alt="KemyPay hosted page: choose crypto or mobile money" width="720"></p>
-<p align="center"><sub>The hosted page of a payment session: the customer chooses crypto or mobile money, in their language.</sub></p>
+<p align="center"><sub><code>session.url</code>: the hosted page of the session. The customer chooses crypto or mobile money, in their language.</sub></p>
+
+---
+
+## The checkout example
+
+[`examples/checkout`](examples/checkout) is a complete shop checkout in about 250 lines, with no framework. It runs on
+your machine in 5 minutes, in test mode (no real money):
+
+- **the server** (`server.js`) creates the payment session with **@kemypay/node** and your **secret** key, and
+  verifies the webhooks;
+- **the page** (`public/`) lets the customer pay with **kemypay.js** and your **publishable** key: crypto first, then
+  mobile money, or the KemyPay hosted page.
+
+```bash
+git clone https://github.com/Kemypay/kemypay-node.git
+cd kemypay-node/examples/checkout
+npm install
+cp .env.example .env   # sk_test_…, pk_test_…, whsec_… from Developers → API keys / Webhooks
+npm start              # http://localhost:3000
+```
+
+<table>
+  <tr>
+    <td width="62%" valign="top"><img src="docs/screenshots/example-checkout-desktop.png" alt="Desktop: crypto payment with QR code, exact amount and address" width="100%"></td>
+    <td width="38%" valign="top"><img src="docs/screenshots/example-checkout-mobile.png" alt="Mobile: mobile money with country, operator and phone number" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Crypto, desktop (1440 px).</b> The server set the price (49.00 USD). The customer picks a network and a crypto, and gets the exact amount (network fee included), the address and a QR code.</sub></td>
+    <td align="center"><sub><b>Mobile money, phone (390 px).</b> Country, operator, phone number: the customer approves on their phone.</sub></td>
+  </tr>
+</table>
+
+"Pay on the KemyPay hosted page" sends the customer to `session.url` instead. Crypto first:
+
+<p align="center"><img src="docs/screenshots/hosted-page-crypto.png" alt="Hosted page, crypto: exact amount, address, QR code and countdown" width="720"></p>
+<p align="center"><sub>Hosted page, crypto: exact amount to send, address, QR code, countdown, confirmed live on the page.</sub></p>
+
+Then mobile money, here for a session priced in a local currency:
+
+<p align="center"><img src="docs/screenshots/hosted-page-mobile-money.png" alt="Hosted page, mobile money: the customer picks their country" width="720"></p>
+<p align="center"><sub>Hosted page, mobile money: country, operator, phone number, then approval with the PIN.</sub></p>
+
+Once paid, the example shows **paid** only when **its server** has confirmed it (webhook, or
+`paymentSessions.retrieve()` as a safety net), never on the browser's word. Full walkthrough, test numbers and the
+code tour: [examples/checkout/README.md](examples/checkout/README.md).
+
+---
+
+## Step by step in your own app
+
+Three steps: create a session on your server, let the customer pay, fulfil the order from the webhook.
 
 ### 1. Create a payment session (server)
 
@@ -227,8 +277,6 @@ Statuses: `created` → `seen` (on the chain, not final) → `paid` / `paid_over
 `wrong_amount`, `paid_late`, `expired`, `cancelled`, `under_review`. Deliver on `paid` and `paid_over`. Details:
 [crypto statuses](https://docs.kemypay.com/guides/crypto/statuses).
 
-<p align="center"><img src="docs/screenshots/hosted-page-crypto.png" alt="Crypto payment: exact amount, address, QR code and countdown" width="720"></p>
-
 | Method | Route |
 |---|---|
 | `cryptoAssets.list()` | `GET /crypto/assets` |
@@ -275,8 +323,6 @@ console.log(link.url);   // share it
 await kemypay.mobileMoneyPaymentLinks.retrieve(link.code);  // status: active | paid | expired | disabled
 await kemypay.mobileMoneyPaymentLinks.disable(link.code);   // close it at once
 ```
-
-<p align="center"><img src="docs/screenshots/hosted-page-mobile-money.png" alt="Mobile money: the customer picks their country, then approves on their phone" width="720"></p>
 
 Countries, operators, limits and decimals: [supported countries](https://docs.kemypay.com/supported-countries/mobile-money).
 
@@ -341,6 +387,14 @@ Test your handler without KemyPay:
 ```ts
 const payload = JSON.stringify({ id: 'evt_test_1', type: 'payment_session.completed', created_at: new Date().toISOString(), data: session, mode: 'test' });
 const header = kemypay.webhooks.generateTestHeaderString({ payload, secret: 'whsec_test_…' });
+```
+
+Or from the terminal with [@kemypay/cli](https://github.com/Kemypay/kemypay-cli): it signs a sample event with your
+secret and posts it to your local handler, with no call to KemyPay.
+
+```bash
+npx @kemypay/cli trigger crypto.payment.paid --local --forward-to http://localhost:3000/webhooks/kemypay
+npx @kemypay/cli trigger payment_session.completed --local --forward-to http://localhost:3000/webhooks/kemypay
 ```
 
 ## Errors
@@ -427,6 +481,23 @@ Use your `sk_test_…` key: same API, no real money, test and live data are sepa
 
 Details: [Test mode](https://docs.kemypay.com/test-mode).
 
+## Going live
+
+Going live changes **keys and settings, not code**. Before your first real payment:
+
+1. **Your business is verified** by our team. Until then, a live key gets `403 BUSINESS_NOT_VERIFIED`.
+2. **Live crypto is open for your account**: write to [hi@kemypay.com](mailto:hi@kemypay.com) from the email of your
+   account (`403 CRYPTO_NOT_ENABLED` until then). Meanwhile you can go live with `methods: ['mobile_money']`.
+3. **Your mobile money service is active** (after our review). With several services, send `service`.
+4. **Live keys**: `sk_live_…` in your server environment only (secret manager, never in Git), the **IP addresses of
+   your servers** in the allowlist of the key, `pk_live_…` in your front end.
+5. **Your domains are allowed** for the live publishable key (`https://shop.example.com`, each subdomain separately).
+6. **A live webhook endpoint** with the `payment_session.*` events, and its **live** `whsec_…` in your server
+   environment.
+7. **`return_url` and `cancel_url` are `https://`** (`http://localhost` is test only).
+
+Full checklist and code review: [Go live](https://docs.kemypay.com/guides/checkout/go-live).
+
 ## Security
 
 - **Secret keys stay on your server.** The SDK refuses a publishable key (`pk_…`) and warns loudly if it ever runs in
@@ -451,9 +522,13 @@ import type { PaymentSession, KemyPayEvent } from '@kemypay/node';
 
 Works with `module: "NodeNext"` (ESM and CommonJS) and `moduleResolution: "Bundler"`.
 
-## Support
+## Links and support
 
-- Documentation: [docs.kemypay.com](https://docs.kemypay.com)
+- Documentation: [docs.kemypay.com](https://docs.kemypay.com) · API reference: `https://api.kemypay.com/v1`
+- Browser library: [kemypay.js](https://github.com/Kemypay/kemypay-js) (`npm install kemypay`)
+- Command line: [@kemypay/cli](https://github.com/Kemypay/kemypay-cli): forward webhooks to localhost, trigger test
+  events
+- Postman collection: [kemypay-postman](https://github.com/Kemypay/kemypay-postman)
 - Email: [hi@kemypay.com](mailto:hi@kemypay.com) (with the `requestId` of the failing call)
 - Bugs and ideas: [GitHub issues](https://github.com/Kemypay/kemypay-node/issues)
 

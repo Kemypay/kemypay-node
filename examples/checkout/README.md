@@ -9,6 +9,17 @@ A complete shop checkout in about 250 lines, with no framework:
 
 It runs in test mode only: no real money moves.
 
+<table>
+  <tr>
+    <td width="62%" valign="top"><img src="../../docs/screenshots/example-checkout-desktop.png" alt="Desktop: crypto payment with QR code, exact amount and address" width="100%"></td>
+    <td width="38%" valign="top"><img src="../../docs/screenshots/example-checkout-mobile.png" alt="Mobile: mobile money with country, operator and phone number" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Crypto on a desktop: exact amount, address and QR code.</sub></td>
+    <td align="center"><sub>Mobile money on a phone.</sub></td>
+  </tr>
+</table>
+
 ```
  Browser (pk_test_…)                     server.js (sk_test_…, @kemypay/node)          KemyPay API
  ───────────────────                     ───────────────────────────────────          ───────────
