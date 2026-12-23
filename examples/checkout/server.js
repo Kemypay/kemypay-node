@@ -1,8 +1,8 @@
-// KemyPay checkout example: kemypay-node on the server, kemypay.js in the page. Node.js only, no framework.
+// KemyPay checkout example: @kemypay/node on the server, kemypay.js in the page. Node.js only, no framework.
 //
 //   GET  /                   the payment page (public/), which uses kemypay.js with your PUBLISHABLE key
 //   GET  /api/config         what the page needs: publishable key, product, prices
-//   POST /api/checkout       creates a payment session with your SECRET key (kemypay-node)
+//   POST /api/checkout       creates a payment session with your SECRET key (@kemypay/node)
 //                            optional JSON body: { "currency": "USD" | "EUR", "methods": ["crypto"] | ["mobile_money"] }
 //   GET  /api/orders/:ref    order status, confirmed by the webhook and by the API (never by the browser)
 //   POST /webhooks/kemypay   receives and verifies KemyPay webhooks (kemypay.webhooks.constructEvent)
@@ -10,7 +10,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import KemyPay, { KemyPayError, WebhookSignatureError } from 'kemypay-node';
+import KemyPay, { KemyPayError, WebhookSignatureError } from '@kemypay/node';
 
 const PORT = Number(process.env.PORT || 3000);
 const BASE_URL = process.env.BASE_URL || `http://localhost:${PORT}`;
@@ -64,7 +64,7 @@ function checkoutOptions(input) {
 async function createCheckout(input) {
   const { currency, amount, methods } = checkoutOptions(input);
   const reference = `order-${Date.now()}`;
-  // The reference makes the call idempotent: if the network drops, kemypay-node sends it again safely
+  // The reference makes the call idempotent: if the network drops, @kemypay/node sends it again safely
   // and KemyPay returns the same session.
   const session = await kemypay.paymentSessions.create({
     amount,
@@ -220,5 +220,5 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`KemyPay checkout example (kemypay-node ${KemyPay.VERSION}) running on ${BASE_URL}, test mode`);
+  console.log(`KemyPay checkout example (@kemypay/node ${KemyPay.VERSION}) running on ${BASE_URL}, test mode`);
 });

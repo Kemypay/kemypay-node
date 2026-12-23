@@ -1,5 +1,5 @@
 // Copies dist/types (ES module declarations) to dist/types-cjs with .d.cts files, so TypeScript projects that
-// `require('kemypay-node')` (module "NodeNext" / "Node16") get declarations of the right module kind.
+// `require('@kemypay/node')` (module "NodeNext" / "Node16") get declarations of the right module kind.
 import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 

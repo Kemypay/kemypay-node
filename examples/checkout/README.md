@@ -1,8 +1,8 @@
-# Checkout example: kemypay-node + kemypay.js
+# Checkout example: @kemypay/node + kemypay.js
 
 A complete shop checkout in about 250 lines, with no framework:
 
-- **your server** (`server.js`) creates the payment session with **kemypay-node** and your **secret** key, and
+- **your server** (`server.js`) creates the payment session with **@kemypay/node** and your **secret** key, and
   verifies the webhooks;
 - **your page** (`public/`) lets the customer pay with **kemypay.js** and your **publishable** key: crypto from
   anywhere in the world, or mobile money where people pay from their phone, or the KemyPay hosted page.
@@ -10,7 +10,7 @@ A complete shop checkout in about 250 lines, with no framework:
 It runs in test mode only: no real money moves.
 
 ```
- Browser (pk_test_…)                     server.js (sk_test_…, kemypay-node)          KemyPay API
+ Browser (pk_test_…)                     server.js (sk_test_…, @kemypay/node)          KemyPay API
  ───────────────────                     ───────────────────────────────────          ───────────
  click "Pay now"  ── POST /api/checkout ─▶ kemypay.paymentSessions.create() ────────▶  session (15 min)
                   ◀── client_secret ────                                     ◀──────  id, client_secret, url
@@ -34,7 +34,7 @@ It runs in test mode only: no real money moves.
 
 ```bash
 cd examples/checkout
-npm install            # links kemypay-node from this repository
+npm install            # links @kemypay/node from this repository
 cp .env.example .env   # then paste your three test values
 npm start
 ```

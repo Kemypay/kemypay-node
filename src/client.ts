@@ -34,7 +34,7 @@ function looksLikeBrowser(): boolean {
  * The KemyPay server client. Create one per secret key and reuse it.
  *
  * ```ts
- * import KemyPay from 'kemypay-node';
+ * import KemyPay from '@kemypay/node';
  * const kemypay = new KemyPay(process.env.KEMYPAY_SECRET_KEY!);
  * const session = await kemypay.paymentSessions.create({ amount: '49.00', currency: 'USD', reference: 'order-1042' });
  * ```
@@ -65,7 +65,7 @@ export class KemyPay {
       throw new AuthenticationError({
         code: 'PUBLISHABLE_KEY_NOT_ALLOWED',
         message:
-          'This is a publishable key (pk_…). kemypay-node runs on your server and needs your SECRET key (sk_…). Publishable keys belong in the browser, with kemypay.js.',
+          'This is a publishable key (pk_…). @kemypay/node runs on your server and needs your SECRET key (sk_…). Publishable keys belong in the browser, with kemypay.js.',
       });
     }
     if (!SECRET_KEY_PATTERN.test(key)) {
@@ -77,7 +77,7 @@ export class KemyPay {
     if (looksLikeBrowser() && !browserWarningShown) {
       browserWarningShown = true;
       console.warn(
-        '[kemypay-node] You are using your SECRET key in a browser. Anyone can read it there: revoke it now in Developers → API keys, call KemyPay from your server, and use kemypay.js with a publishable key (pk_…) in the page.',
+        '[@kemypay/node] You are using your SECRET key in a browser. Anyone can read it there: revoke it now in Developers → API keys, call KemyPay from your server, and use kemypay.js with a publishable key (pk_…) in the page.',
       );
     }
 

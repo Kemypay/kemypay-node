@@ -1,4 +1,4 @@
-# kemypay-node
+# @kemypay/node
 
 **The official KemyPay server SDK for Node.js and TypeScript. Get paid in crypto by customers anywhere in the world,
 and by mobile money where that is how they pay, from a few lines of server code.**
@@ -21,7 +21,7 @@ your secret key never leaves your server.
 - **Webhooks verified in one line**: HMAC-SHA256, constant-time comparison, 5-minute replay window.
 
 ```ts
-import KemyPay from 'kemypay-node';
+import KemyPay from '@kemypay/node';
 
 const kemypay = new KemyPay(process.env.KEMYPAY_SECRET_KEY!);
 
@@ -37,7 +37,7 @@ redirect(session.url);
 // …or send session.client_secret to your page and let kemypay.js take it from there.
 ```
 
-> **See it running first:** the [checkout example](examples/checkout) (server with kemypay-node, page with kemypay.js,
+> **See it running first:** the [checkout example](examples/checkout) (server with @kemypay/node, page with kemypay.js,
 > verified webhooks) runs on your machine in 5 minutes.
 >
 > **Full documentation:** [docs.kemypay.com](https://docs.kemypay.com) · **Browser library:**
@@ -65,12 +65,12 @@ redirect(session.url);
 ## Install
 
 ```bash
-npm install kemypay-node
+npm install @kemypay/node
 ```
 
 ```ts
-import KemyPay from 'kemypay-node';                 // ES modules / TypeScript
-const { KemyPay } = require('kemypay-node');        // CommonJS
+import KemyPay from '@kemypay/node';                 // ES modules / TypeScript
+const { KemyPay } = require('@kemypay/node');        // CommonJS
 ```
 
 Requires Node.js 18 or later (or any runtime with `fetch` and `node:crypto`). Server side only: in the browser, use
@@ -86,7 +86,7 @@ Three steps: create a session on your server, let the customer pay, fulfil the o
 ### 1. Create a payment session (server)
 
 ```ts
-import KemyPay from 'kemypay-node';
+import KemyPay from '@kemypay/node';
 
 const kemypay = new KemyPay(process.env.KEMYPAY_SECRET_KEY!); // sk_test_… or sk_live_…
 
@@ -126,7 +126,7 @@ Either redirect to `session.url` (the hosted page, nothing to build), or use kem
 
 ```ts
 import express from 'express';
-import { WebhookSignatureError } from 'kemypay-node';
+import { WebhookSignatureError } from '@kemypay/node';
 
 // The RAW body is required to check the signature: use express.raw on this route.
 app.post('/webhooks/kemypay', express.raw({ type: 'application/json' }), (req, res) => {
@@ -358,7 +358,7 @@ Every error is a `KemyPayError` (or a subclass), with:
 | `retryAfter` | For `RATE_LIMIT_EXCEEDED`: seconds to wait |
 
 ```ts
-import { KemyPayError, InvalidRequestError, ConflictError } from 'kemypay-node';
+import { KemyPayError, InvalidRequestError, ConflictError } from '@kemypay/node';
 
 try {
   await kemypay.paymentSessions.create({ amount: '49.00', currency: 'USD', reference: 'order-1042' });
@@ -446,7 +446,7 @@ Every type is exported: `PaymentSession`, `CreatePaymentSessionParams`, `CryptoP
 `CollectionEvent`, `KemyPayErrorCode`…
 
 ```ts
-import type { PaymentSession, KemyPayEvent } from 'kemypay-node';
+import type { PaymentSession, KemyPayEvent } from '@kemypay/node';
 ```
 
 Works with `module: "NodeNext"` (ESM and CommonJS) and `moduleResolution: "Bundler"`.
