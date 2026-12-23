@@ -1,6 +1,6 @@
 {
   "name": "@kemypay/node",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official KemyPay server SDK for Node.js and TypeScript: accept crypto worldwide (USDT, USDC, BTC, ETH…) and mobile money. Payment sessions, crypto payments, mobile money collections and payment links, verified webhooks. Zero dependencies.",
   "keywords": [
     "kemypay",
