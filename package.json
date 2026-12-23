@@ -1,0 +1,65 @@
+{
+  "name": "kemypay-node",
+  "version": "0.1.0",
+  "description": "Official KemyPay server SDK for Node.js and TypeScript: accept crypto worldwide (USDT, USDC, BTC, ETH…) and mobile money. Payment sessions, crypto payments, mobile money collections and payment links, verified webhooks. Zero dependencies.",
+  "keywords": [
+    "kemypay",
+    "payments",
+    "checkout",
+    "crypto",
+    "stablecoin",
+    "usdt",
+    "usdc",
+    "mobile money",
+    "payment sessions",
+    "webhooks"
+  ],
+  "homepage": "https://docs.kemypay.com",
+  "bugs": "https://github.com/Kemypay/kemypay-node/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kemypay/kemypay-node.git"
+  },
+  "license": "MIT",
+  "author": "Kemite Group, LLC <hi@kemypay.com>",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/types-cjs/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && tsc -p tsconfig.build.json && node scripts/cjs-types.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
