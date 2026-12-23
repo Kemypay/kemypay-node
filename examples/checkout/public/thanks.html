@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank you · kemypay-node example</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <p class="badge">Test mode</p>
+    <h1>Thank you!</h1>
+    <p id="status" role="status" aria-live="polite">Checking your payment…</p>
+  </main>
+  <script>
+    // Asks OUR server, which trusts only the signed webhook and the API (never the browser's word).
+    const order = new URLSearchParams(location.search).get('order');
+    async function check(attempt = 0) {
+      const res = await fetch(`/api/orders/${encodeURIComponent(order || '')}`);
+      const body = await res.json();
+      const el = document.getElementById('status');
+      if (body.status === 'paid') { el.textContent = `Order ${body.order} is paid. A receipt is on its way.`; el.className = 'ok'; return; }
+      if (body.status === 'expired' || body.status === 'cancelled') { el.textContent = `This payment was ${body.status}.`; el.className = 'error'; return; }
+      if (attempt < 30) setTimeout(() => check(attempt + 1), 3000);
+      else el.textContent = 'Still waiting for the confirmation. You will receive an email once it arrives.';
+    }
+    check();
+  </script>
+</body>
+</html>

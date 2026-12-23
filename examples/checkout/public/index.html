@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · kemypay-node example</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <p class="badge">Test mode</p>
+    <h1 id="product">Loading…</h1>
+    <p class="amount" id="amount"></p>
+
+    <!-- Choices of this demo. In your shop they come from your settings and the customer's profile. -->
+    <fieldset id="options">
+      <label>Currency <select id="opt-currency"></select></label>
+      <label>Payment methods
+        <select id="opt-methods">
+          <option value="">Crypto and mobile money (default)</option>
+          <option value="crypto">Crypto only</option>
+          <option value="mobile_money">Mobile money only</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <button id="start" type="button">Pay now</button>
+    <p class="hint">Prefer a ready-made page? <a href="#" id="hosted">Pay on the KemyPay hosted page</a> (38 languages).</p>
+
+    <section id="pay" hidden>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-crypto" aria-selected="true">Crypto</button>
+        <button type="button" role="tab" id="tab-mm" aria-selected="false">Mobile money</button>
+      </div>
+
+      <form id="crypto-form">
+        <label>Network and crypto <select id="crypto-choice" required></select></label>
+        <button type="submit">Show the payment address</button>
+        <div id="crypto-payment" hidden>
+          <img id="crypto-qr" alt="QR code of the payment address" width="200" height="200">
+          <p>Send exactly <strong id="crypto-amount" dir="ltr"></strong></p>
+          <p class="mono" id="crypto-address" dir="ltr"></p>
+          <p id="crypto-memo-row" hidden>Required memo: <strong class="mono" id="crypto-memo" dir="ltr"></strong></p>
+          <p class="hint">Send it before <span id="crypto-expires"></span>. Paying from an exchange? The amount received
+            must be exact: add the exchange fee on top.</p>
+          <p><a id="crypto-wallet" hidden>Open in my wallet</a></p>
+        </div>
+      </form>
+
+      <form id="mm-form" hidden>
+        <label>Country <select id="mm-country" required></select></label>
+        <label>Operator <select id="mm-operator" required></select></label>
+        <label>Phone number <input id="mm-phone" type="tel" autocomplete="tel" required></label>
+        <p class="total" id="mm-total"></p>
+        <button type="submit">Pay by mobile money</button>
+        <p class="hint">Test mode: the last 3 digits decide the result. Any number ending in 789 is paid, 129 is paid after
+          about 60 s, 049 fails (insufficient balance).</p>
+      </form>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <!-- kemypay.js, the browser library: publishable key only. Pin the version in production. -->
+  <script src="https://unpkg.com/kemypay@0.1.1/dist/kemypay.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

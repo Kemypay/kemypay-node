@@ -1,0 +1,17 @@
+{
+  "name": "kemypay-node-checkout-example",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Accept crypto (worldwide) and mobile money with kemypay-node on the server and kemypay.js in the page: payment session, browser payment, verified webhooks.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node --env-file=.env server.js"
+  },
+  "dependencies": {
+    "kemypay-node": "file:../.."
+  }
+}
